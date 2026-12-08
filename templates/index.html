@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Car Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="card">
+        <h2>Budget Car Price Predictor</h2>
+        <p class="subtitle">Get instant resale estimates for popular budget car brands</p>
+        
+        <form method="POST">
+            <div class="grid">
+                <div>
+                    <label>Brand</label>
+                    <select name="brand" id="brand" onchange="updateModels()" required>
+                        <option value="Maruti">Maruti</option>
+                        <option value="Hyundai">Hyundai</option>
+                        <option value="Honda">Honda</option>
+                        <option value="Mahindra">Mahindra</option>
+                        <option value="Toyota">Toyota</option>
+                        <option value="Ford">Ford</option>
+                        <option value="Volkswagen">Volkswagen</option>
+                        <option value="Renault">Renault</option>
+                        <option value="Tata">Tata</option>
+                        <option value="Skoda">Skoda</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Model</label>
+                    <select name="model" id="model" required></select>
+                </div>
+                <div>
+                    <label>Vehicle Age (Years)</label>
+                    <input type="number" name="vehicle_age" placeholder="5" required>
+                </div>
+                <div>
+                    <label>Kilometers Driven</label>
+                    <input type="number" name="km_driven" placeholder="45000" required>
+                </div>
+                <div>
+                    <label>Seller Type</label>
+                    <select name="seller_type">
+                        <option value="Dealer">Dealer</option>
+                        <option value="Individual">Individual</option>
+                        <option value="Trustmark Dealer">Trustmark Dealer</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Fuel Type</label>
+                    <select name="fuel_type">
+                        <option value="Petrol">Petrol</option>
+                        <option value="Diesel">Diesel</option>
+                        <option value="CNG">CNG</option>
+                        <option value="LPG">LPG</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Transmission</label>
+                    <select name="transmission_type">
+                        <option value="Manual">Manual</option>
+                        <option value="Automatic">Automatic</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Mileage (kmpl)</label>
+                    <input type="number" step="0.01" name="mileage" placeholder="20.5" required>
+                </div>
+                <div>
+                    <label>Engine (CC)</label>
+                    <input type="number" name="engine" placeholder="1197" required>
+                </div>
+                <div>
+                    <label>Max Power (bhp)</label>
+                    <input type="number" step="0.01" name="max_power" placeholder="81.8" required>
+                </div>
+                <div>
+                    <label>Seats</label>
+                    <input type="number" name="seats" value="5" required>
+                </div>
+            </div>
+            <button type="submit">Predict Price</button>
+        </form>
+
+        {% if price is not none %}
+        <div class="result">
+            Estimated Price: <strong>₹ {{ "{:,}".format(price) }}</strong>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        const carModels = {
+            "Maruti": ["Alto", "Baleno", "Celerio", "Ciaz", "Dzire LXI", "Dzire VXI", "Dzire ZXI", "Eeco", "Ertiga", "Ignis", "S-Presso", "Swift", "Swift Dzire", "Vitara", "Wagon R", "XL6"],
+            "Hyundai": ["Aura", "Creta", "Elantra", "Grand", "Santro", "Tucson", "Venue", "Verna", "i10", "i20"],
+            "Honda": ["Amaze", "CR", "CR-V", "City", "Civic", "Jazz", "WR-V"],
+            "Mahindra": ["Alturas", "Bolero", "KUV", "KUV100", "Marazzo", "Scorpio", "Thar", "XUV300", "XUV500"],
+            "Toyota": ["Camry", "Fortuner", "Glanza", "Innova", "Yaris"],
+            "Ford": ["Aspire", "Ecosport", "Endeavour", "Figo", "Freestyle"],
+            "Volkswagen": ["Polo", "Vento"],
+            "Renault": ["Duster", "KWID", "Triber"],
+            "Tata": ["Altroz", "Harrier", "Hexa", "Nexon", "Safari", "Tiago", "Tigor"],
+            "Skoda": ["Octavia", "Rapid", "Superb"]
+        };
+
+        function updateModels() {
+            const brand = document.getElementById("brand").value;
+            const modelSelect = document.getElementById("model");
+            modelSelect.innerHTML = "";
+            carModels[brand].forEach(m => {
+                const opt = document.createElement("option");
+                opt.value = m;
+                opt.textContent = m;
+                modelSelect.appendChild(opt);
+            });
+        }
+
+        // Populate models on initial page load
+        updateModels();
+    </script>
+</body>
+</html>
